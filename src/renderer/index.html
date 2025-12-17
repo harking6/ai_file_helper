@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- CSP 策略: 允许连接到 Moonshot API -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.moonshot.cn https://*.moonshot.cn; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kimi-local-chat</title>
+    
+    <!-- 核心修改：引入外部 CSS 文件 -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <!-- 左侧侧边栏 -->
+      <aside class="sidebar">
+        <h2>历史会话</h2>
+        <button type="button" class="new-chat-btn">+ 新对话</button>
+        
+        <!-- 会话列表容器 -->
+        <div class="conversation-list">
+          <!-- 这里会被 renderer.js 动态填充 -->
+          <div class="conversation-item active">
+            <span class="title">与 Kimi 的第一次对话</span>
+          </div>
+        </div>
+
+        <!-- 左下角：API Key 设置区 -->
+        <div class="sidebar-footer">
+          <div class="api-input-wrapper">
+            <span class="icon">🔑</span>
+            <input type="password" id="api-key" placeholder="配置 API Key" />
+          </div>
+          <!-- 这里的 id="btn-save-key" 对应 renderer.js 里的逻辑 -->
+          <button type="button" id="btn-save-key" class="mini-save-btn">✓</button>
+        </div>
+      </aside>
+
+      <!-- 右侧主要聊天区 -->
+      <section class="chat-surface">
+        <!-- 顶部工具栏 -->
+        <div class="top-bar">
+          <button type="button" id="btn-select-folder">📂 选择文件夹</button>
+          <div class="status-text" id="config-status">准备就绪</div>
+        </div>
+
+        <!-- 文件上传进度条 -->
+        <div class="upload-progress" id="upload-progress">
+          <div class="fill" style="width: 0%"></div>
+        </div>
+
+        <!-- 应用标题头 -->
+      <header class="app-header">
+        <!-- 左侧：Logo + 标题 -->
+       <div class="app-brand">
+        <div class="app-logo">K</div>
+         <div class="app-text">
+          <p class="app-title">小猴ai文件整理器</p>
+           <p class="app-subtitle">本地运行的 Kimi 风格助手</p>
+         </div>
+        </div>
+
+  <!-- 右侧：模型 & 状态 -->
+       <div class="app-meta">
+    <span class="model-pill">Model: moonshot-v1-8k</span>
+    <span class="status-pill" id="status-pill">Idle</span>
+  </div>
+      </header>
+
+
+        <!-- 聊天消息列表 -->
+        <section class="chat-panel" id="chat-panel">
+          <div class="message assistant">
+            <div class="avatar">K</div>
+            <div class="bubble">
+              你好，我是 Kimi。本地运行无需联网（指文件不上传第三方），配置好 API Key 即可使用。
+            </div>
+          </div>
+        </section>
+
+        <!-- 底部输入框 -->
+        <form class="composer" id="composer" autocomplete="off">
+          <input
+            type="text"
+            id="prompt"
+            placeholder="输入问题，按 Enter 发送"
+          />
+          <button type="submit">发送</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- 脚本引入 -->
+    <script src="vendor/marked.min.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

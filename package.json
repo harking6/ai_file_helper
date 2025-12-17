@@ -1,0 +1,45 @@
+{
+  "name": "kimi-local-chat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Electron-based desktop app for local chat with Kimi-style UI",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electronmon .",
+    "build": "electron-builder --win --x64"
+  },
+  "keywords": [
+    "electron",
+    "chat",
+    "desktop"
+  ],
+  "author": "",
+  "license": "MIT",
+  "build": {
+    "appId": "com.example.kimi-local-chat",
+    "productName": "Kimi Local Chat",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^26.0.12",
+    "electron-packager": "^17.1.2",
+    "electronmon": "^2.0.4"
+  },
+  "dependencies": {
+    "electron-store": "^11.0.2"
+  }
+}

@@ -1,0 +1,507 @@
+﻿:root {
+  /* 基础字体与配色 */
+  font-family: 'Inter', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  color: #f8fafc;
+  background-color: #05060a;
+  
+  /* 主题色变量 */
+  --primary-color: #818cf8;
+  --primary-gradient: linear-gradient(120deg, #38bdf8, #a855f7);
+  --bg-dark: #05060a;
+  --bg-panel: rgba(12, 13, 23, 0.8);
+  --bg-bubble-ai: rgba(15, 23, 42, 0.85);
+  --bg-bubble-user: rgba(22, 101, 52, 0.65);
+  --border-light: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* --- 全局布局 --- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* 背景微光效果 */
+  background: radial-gradient(circle at 20% 20%, #1c1e26, #05060a 60%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow: hidden; /* 防止此时 body 滚动 */
+}
+
+/* 主容器：双栏布局 */
+.app-shell {
+  width: min(1280px, 100%);
+  height: min(850px, 100vh - 48px);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  display: flex; /* 改为 row 布局以支持侧边栏 */
+  flex-direction: row; 
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+}
+
+/* --- 左侧侧边栏 --- */
+.sidebar {
+  width: 260px;
+  background: rgba(0, 0, 0, 0.2);
+  border-right: 1px solid var(--border-light);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: rgba(129, 140, 248, 0.15);
+  border: 1px solid rgba(129, 140, 248, 0.5);
+  color: #c7d2fe;
+  flex-shrink: 0;
+}
+
+.app-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.app-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.model-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  font-size: 0.78rem;
+  color: #cbd5f5;
+}
+
+/* 你原来的 .status-pill 继续用即可，如需美化可改成： */
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.6);
+  font-size: 0.78rem;
+  color: #bbf7d0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sidebar h2 {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* 新对话按钮 */
+.sidebar button.new-chat-btn {
+  width: 100%;
+  border: 1px dashed rgba(129, 140, 248, 0.3);
+  background: rgba(129, 140, 248, 0.05);
+  color: #c7d2fe;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sidebar button.new-chat-btn:hover {
+  background: rgba(129, 140, 248, 0.15);
+  border-color: rgba(129, 140, 248, 0.6);
+}
+
+/* 会话列表 */
+.conversation-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.conversation-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.2s;
+}
+
+.conversation-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.conversation-item.active {
+  background: rgba(129, 140, 248, 0.15);
+  color: #fff;
+}
+
+/* --- 左下角 API 设置区 (核心修改) --- */
+.sidebar-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.api-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 8px 10px;
+  transition: border-color 0.2s;
+}
+
+.api-input-wrapper:focus-within {
+  border-color: var(--primary-color);
+}
+
+.api-input-wrapper .icon {
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+.api-input-wrapper input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-family: monospace;
+  outline: none;
+}
+
+.api-input-wrapper input:focus {
+  color: #fff;
+}
+
+.mini-save-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.mini-save-btn:hover {
+  border-color: #4ade80;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+}
+
+/* --- 右侧聊天主区域 --- */
+.chat-surface {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 20px;
+  overflow: hidden; /* 防止内部溢出 */
+  position: relative;
+}
+
+/* --- 顶部栏 --- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+}
+
+#btn-select-folder {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-light);
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+#btn-select-folder:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.status-text {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-left: auto;
+}
+
+/* 进度条 */
+.upload-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.upload-progress .fill {
+  height: 100%;
+  background: var(--primary-gradient);
+  width: 0%;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+/* --- 聊天内容区 --- */
+.chat-panel {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 10px; /* 防止滚动条遮挡内容 */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.message {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  max-width: 90%;
+}
+
+.message.user {
+  align-self: flex-end; /* 用户消息靠右 */
+  flex-direction: row-reverse;
+}
+
+.message .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.message.user .avatar {
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+}
+
+.message.assistant .avatar {
+  background: rgba(129, 140, 248, 0.15);
+  color: #818cf8;
+}
+
+.bubble {
+  padding: 12px 18px;
+  border-radius: 16px;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  word-wrap: break-word;
+  position: relative;
+}
+
+.message.assistant .bubble {
+  background: var(--bg-bubble-ai);
+  border: 1px solid var(--border-light);
+  border-top-left-radius: 4px; /* 小尾巴效果 */
+}
+
+.message.user .bubble {
+  background: var(--bg-bubble-user);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-right-radius: 4px;
+}
+
+/* --- 打字机光标动画 --- */
+.typing-cursor::after {
+  content: '▋';
+  display: inline-block;
+  vertical-align: baseline;
+  animation: blink 1s step-end infinite;
+  color: var(--primary-color);
+  margin-left: 2px;
+  font-size: 0.9em;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* --- Markdown 内容样式优化 --- */
+.bubble pre {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin: 10px 0;
+}
+
+.bubble code {
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.9em;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.bubble pre code {
+  background: transparent;
+  padding: 0;
+  color: #e2e8f0;
+}
+
+.bubble p {
+  margin: 0 0 10px 0;
+}
+.bubble p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- 底部输入区 --- */
+.composer {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  background: rgba(15, 16, 24, 0.6);
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+/* 兼容 input[type=text] 和 textarea */
+.composer input[type='text'], 
+.composer textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #f8fafc;
+  font-size: 1rem;
+  padding: 8px 4px;
+  font-family: inherit;
+  resize: none;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.composer input:focus, 
+.composer textarea:focus {
+  outline: none;
+}
+
+.composer button {
+  border: none;
+  border-radius: 12px;
+  background: var(--primary-gradient);
+  color: white;
+  padding: 10px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 42px; /* 统一高度 */
+}
+
+.composer button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+}
+
+.composer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- 自定义滚动条 (Webkit) --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
